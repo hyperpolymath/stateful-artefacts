@@ -23,7 +23,7 @@ workflows:
     '.github/workflows/hypatia-scan.yml': []
     '.github/workflows/instant-sync.yml':
         - 'peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697'
-        - 'step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab'
+        - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/label-triage.yml': []
     '.github/workflows/labels.yml': []
     '.github/workflows/main-estate-audit.yml': []
@@ -35,7 +35,7 @@ workflows:
         - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
         - 'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf'
     '.github/workflows/push-email-notify.yml':
-        - 'dawidd6/action-send-mail@27bf7a883db6de205849f760badd38a1a3ce0dd0'
+        - 'dawidd6/action-send-mail@23dcd4cda5c371c0d0ce1dc09d65d627bf91018d'
     '.github/workflows/quality.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'editorconfig-checker/action-editorconfig-checker@51f63319f592f97930c73d9c46184d20bd206393'
@@ -45,7 +45,7 @@ workflows:
         - 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         - 'goto-bus-stop/setup-zig@abea47f85e598557f500fa1fd2ab7464fcb39406'
-        - 'softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5'
+        - 'softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3'
     '.github/workflows/rhodibot.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     '.github/workflows/runtime-policy.yml':
@@ -108,9 +108,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
-    'dawidd6/action-send-mail@27bf7a883db6de205849f760badd38a1a3ce0dd0':
-        ref: 'v24'
-        commit: 'sha1-27bf7a883db6de205849f760badd38a1a3ce0dd0'
+    'dawidd6/action-send-mail@23dcd4cda5c371c0d0ce1dc09d65d627bf91018d':
+        ref: 'v25'
+        commit: 'sha1-23dcd4cda5c371c0d0ce1dc09d65d627bf91018d'
         owner_id: 9713907
         repo_id: 222439721
     'dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98':
@@ -143,13 +143,13 @@ dependencies:
         commit: 'sha1-28959ce8df70de7be546dd1250a005dd32156697'
         owner_id: 18365890
         repo_id: 220359305
-    'softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5':
-        ref: 'v3.0.6'
-        commit: 'sha1-76df9a0d4636bcedaa4271df5a97749b18adabf5'
+    'softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3':
+        ref: 'v3.1.0'
+        commit: 'sha1-b8fc24e13ab96efed5a0dd7ec0e96411a26065e3'
         owner_id: 2242
         repo_id: 204253808
-    'step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab':
-        ref: 'v2.24.0'
-        commit: 'sha1-a0aec960f8e7f7f2a0335a089fb53d28a4bedeab'
+    'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c':
+        ref: 'v2.24.1'
+        commit: 'sha1-2729a7c62761011636927c1fdd6ae297c79cf96c'
         owner_id: 88700172
         repo_id: 422287306
