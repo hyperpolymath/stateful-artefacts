@@ -45,13 +45,59 @@ arrives via the <<Re-transfer status,re-transfer>>.
 
 == Quick start
 
+Prerequisites: **just** and **git** for the recipes below; **Zig
+0.15.2+** for `just build`; and **jq**, **iconv** and
+**sha256sum** (or `shasum`) for the record example and for `just test`,
+which runs the feed-serializer test that needs them.
+
 [source,bash]
 ----
 just                     # list all tasks (build, test, validate, audit, ...)
 just build               # build the FFI seam (requires Zig 0.15.2+)
-just test                # run tests
+just test                # run tests (needs jq, iconv, sha256sum/shasum)
 just validate            # structure + metadata checks (RSR shape)
 ----
+
+=== Create and serialise a record (worked example)
+
+The core task is carrying a state record for an artefact. The
+provisional local emitter writes one as JSON:
+
+[source,bash]
+----
+bash src/bridges/verisimdb-feed.sh example-artefact 0 1 0 github://hyperpolymath/stateful-artefacts
+# wrote <repo>/verisimdb-data/feeds/example-artefact-04c679b19c1ba58b1c220407758afc396b6901bc186cd09019fd213b669d9430.json
+----
+
+The arguments are `<id> <kind-code> <phase-code> <verification-code>
+[source-ref]`, using the stable enum codes from
+link:docs/spec/ARTEFACT-STATE-RECORD.adoc[the record spec]: kind `0` =
+binary, phase `1` = built, verification `0` = unverified. The file it
+writes contains:
+
+[source,json]
+----
+{
+  "feed-format": "provisional-v0",
+  "record": {
+    "schema-version": 1,
+    "id": "example-artefact",
+    "kind": 0,
+    "phase": 1,
+    "verification": 0,
+    "source-ref": "github://hyperpolymath/stateful-artefacts"
+  },
+  "note": "Provisional local record only; no upstream modality-profile mapping or network sink."
+}
+----
+
+This JSON envelope is PROVISIONAL and local only: it is not the
+normative serialisation and not a VeriSimDB payload. The normative v0
+text serialisation, with its own worked example, is in
+link:docs/spec/ARTEFACT-STATE-RECORD.adoc[docs/spec/ARTEFACT-STATE-RECORD.adoc]
+(Serialization section). Re-running the emitter for the same id
+currently replaces the previous file; it does not yet enforce the
+forward-only phase rule.
 
 == AI-Assisted Installation
 
